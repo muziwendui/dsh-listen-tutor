@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Listen Tutor",
+  "version": "0.2.0",
+  "description": "独立听课助手：配合本地Mac语音助手边播边转写，带时间材料问答与课件辅助。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.bilibili.com/*"],
+  "optional_host_permissions": ["https://*/*", "http://127.0.0.1/*"],
+  "background": { "scripts": ["core.js", "engine.js", "voice-engine.js", "background.js"], "persistent": false },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "action": { "default_title": "Listen Tutor · 模型与语音设置" },
+  "content_scripts": [{
+    "matches": ["https://www.bilibili.com/*"],
+    "js": ["core.js", "voice-panel.js", "study.js", "content.js"],
+    "run_at": "document_idle",
+    "all_frames": false
+  }],
+  "web_accessible_resources": [{ "resources": ["panel.css"], "matches": ["https://www.bilibili.com/*"] }],
+  "content_security_policy": { "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https: http://127.0.0.1:43187; object-src 'none'; base-uri 'none'" }
+}

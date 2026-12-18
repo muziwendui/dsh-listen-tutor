@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Listen Tutor · 模型设置</title><link rel="stylesheet" href="options.css"><script src="core.js" defer></script><script src="presets.js" defer></script><script src="options.js" defer></script><script src="voice-options.js" defer></script><script src="image-options.js" defer></script></head>
+<body><main>
+<p class="eyebrow">LISTEN TUTOR / 0.2.0</p><h1>跟听与模型设置</h1>
+<p>独立 Safari 扩展，不依赖 DSH。先连接 Mac 助手，实时转写无需模型密钥。总结、机制图和问答使用文字模型。只在你确认发送后发出模型请求；保存设置不会调用模型。</p>
+<section aria-labelledby="voiceHeading"><h2 id="voiceHeading">实时语音 · 本机 Mac 助手</h2>
+<p>在独立 Listen Tutor Voice App 中复制本次启动的配对码。配对只验证本机连接，不开始录音；每次跟听须在视频页绑定当前课，再到 App 明确点击开始。</p>
+<aside><strong>取音范围</strong><p>采集 Safari 整个应用的声音，不能只选一个标签页。请暂停或静音其它 Safari 页。无麦克风、无云端语音识别、不保存原始音频。识别模型未安装或设备不支持时会停止并提示；不会自动下载或改用云服务。AI 总结、机制图和问答另行确认后才上传转写文字。</p></aside>
+<label for="voiceToken">本次配对码（64 位十六进制）</label><input id="voiceToken" type="password" minlength="64" maxlength="64" autocomplete="off" spellcheck="false">
+<div class="actions"><button type="button" id="pairVoice">授权本机连接并配对</button><button type="button" id="voiceStatus">检查连接</button><button type="button" id="unpairVoice" class="secondary">断开并删除配对</button></div>
+<p id="voiceStatusText" role="status">尚未检查本机语音助手</p>
+<p class="hint">扩展只连接 http://127.0.0.1:43187；Safari 授权界面可能显示整个 127.0.0.1 主机。配对码仅存扩展后台，不回填表单、不交给网页。App 重启会轮换配对码，需要重新配对。此路径不使用旧 Safari 原生扩展桥接。</p></section><h2>文字模型 · 总结、追问和机制图</h2><aside><strong>隐私与费用</strong><p>发送的字幕、笔记、问题和已采集课件图会交给你配置的服务商，可能计费。请自行确认服务商的隐私政策，不发送敏感材料。密钥仅在本机扩展私有存储中保存，不是系统钥匙串，也不做云同步；不会交给视频页面或随讲稿导出。本机有访问权限的软件仍可能读取浏览器数据。</p></aside>
+<form id="settings" autocomplete="off">
+<label for="preset">服务商预设</label><select id="preset" aria-describedby="presetHint"></select>
+<div id="workspaceRow" hidden><label for="workspace">百炼 Workspace ID</label><input id="workspace" maxlength="63" placeholder="从百炼控制台复制真实工作空间 ID" autocomplete="off" spellcheck="false"></div>
+<p id="presetHint" class="hint"></p><button id="applyPreset" type="button">填入预设（不保存）</button>
+<p class="hint">切换 API 地址会清空表单中的旧密钥，防止误发给另一服务商；已保存配置不变。需要时点“重新加载设置”恢复。预设不会自动勾选视觉，也不代表已测试连通。</p>
+<label for="baseURL">HTTPS API base URL</label><input id="baseURL" type="url" required maxlength="500" placeholder="https://api.example.com/v1" autocomplete="off" spellcheck="false">
+<p class="hint">使用 OpenAI-compatible Chat Completions；自动补上 /chat/completions。只接受公开 HTTPS 域名，不允许用户名、密码、查询参数或片段。授权仅请求此域名，不申请所有网站访问。</p>
+<label for="model">模型 ID</label><input id="model" required maxlength="160" placeholder="填写服务商公布的模型 ID" autocomplete="off" spellcheck="false">
+<label for="apiKey">API 密钥</label><input id="apiKey" type="password" required maxlength="4096" autocomplete="new-password" spellcheck="false">
+<button id="fetchModels" type="button">授权并获取模型列表</button>
+<div id="modelListRow" hidden><label for="modelList">从服务商返回的列表选择</label><select id="modelList"></select></div>
+<p class="hint">填写地址与密钥后点击获取，不必先填模型ID。只请求模型目录，不发送课程材料、不调用生成接口，也不保存表单。列表可能不完整；选择后仍可手动修改，并需点击保存。返回的模型不一定支持聊天、视觉或语音。获取失败时保留当前模型ID。</p>
+<label class="check"><input id="vision" type="checkbox">我已确认这个模型支持 image_url 视觉输入</label><p class="hint">未勾选时，含图片的请求会被拒绝，不会悄悄丢弃图片。兼容接口不代表模型支持视觉。</p>
+<div class="actions"><button id="save" type="submit">授权此域名并保存</button><button id="reload" type="button">重新加载设置</button><button id="clear" type="button" class="secondary">删除模型设置</button></div>
+</form>
+<p id="status" role="status">正在加载设置…</p>
+<p class="hint">Safari 可能另行询问网站访问权限；请仅允许 B 站与自己选择的 API 域名。删除模型设置不会删除讲稿或撤销网站权限。不自动抓字幕、不扫描全课；自动转写、生成稿时间均为估算。</p>
+
+<h2>插图模型 · 可选</h2>
+<p>文字模型可直接制作可下载的机制图。需要生成教学插画时，再单独配置支持 Images API 的服务。即使使用同一密钥，也请核对绘图域名后手动填写。</p>
+<form id="artForm" autocomplete="off">
+<label for="artURL">绘图 API 地址</label><input id="artURL" type="url" maxlength="500" required placeholder="https://api.example.com/v1">
+<p class="hint">使用 /images/generations，支持 b64_json 或 HTTPS 图片链接。绘图请求仅包含你在插图栏确认的文字。生成内容需要人工核对。</p>
+<label for="artModel">绘图模型 ID</label><input id="artModel" maxlength="160" required>
+<label for="artKey">绘图 API Key</label><input id="artKey" type="password" autocomplete="new-password" maxlength="4096" required>
+<div class="actions"><button type="submit">授权并保存绘图设置</button><button type="button" id="artClear" class="secondary">删除绘图设置</button></div>
+</form><p id="artState" role="status">尚未配置独立插图模型</p></main></body></html>

@@ -1,0 +1,21 @@
+:root { color-scheme: light; font: 16px/1.6 -apple-system, BlinkMacSystemFont, sans-serif; color: #282841; background: #f6f6fb; }
+* { box-sizing: border-box; }
+main { max-width: 760px; margin: 40px auto; padding: 32px; background: white; border: 1px solid #e5e5ef; border-radius: 20px; }
+h1 { margin: 4px 0 16px; font-size: 30px; letter-spacing: -.04em; }
+p { margin: 10px 0; }
+.eyebrow { color: #564bd2; font-size: 12px; letter-spacing: .14em; font-weight: 700; }
+aside { margin: 24px 0; padding: 18px; background: #f6f6fb; border-left: 3px solid #706b94; border-radius: 5px; }
+aside p, .hint { font-size: 13px; color: #564bd2; }
+label { display: block; margin: 20px 0 6px; font-weight: 600; }
+input:not([type=checkbox]), select { width: 100%; padding: 12px; border: 1px solid #c9c9db; border-radius: 8px; font: inherit; }
+.check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+button { border: 1px solid #564bd2; border-radius: 8px; padding: 10px 15px; background: #564bd2; color: white; font: inherit; cursor: pointer; }
+button.secondary { color: #714044; background: #fff7f7; border-color: #d8b6ba; }
+button:disabled { opacity: .55; cursor: wait; }
+:focus-visible { outline: 3px solid #bc8c2c; outline-offset: 3px; }
+#status { min-height: 2em; padding: 12px 0; font-weight: 600; }
+@media (max-width: 640px) { main { margin: 12px; padding: 20px; } }
+h2 { margin:30px 0 8px; font-size:20px; }
+aside { margin:14px 0; padding:12px 16px; }
+#voiceStatusText, #artState { color:#564bd2; font-weight:600; }
