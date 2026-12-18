@@ -2,7 +2,9 @@
 
 在 B 站视频页面上浮一块讲解面板：**播到哪，讲到哪**。它不是"看完给一份总结"，而是一份按播放进度排好的讲解稿，句子随播放器一句句点亮；没听懂可以直接在面板里问。
 
-> 一个 DeepSeek Harness（DSH）插件。跑在 macOS + Safari 上。
+> 本文介绍原来的 DeepSeek Harness（DSH）版，跑在 macOS + Safari 上。
+>
+> **[Safari 独立版 0.2.0](standalone/README.md)** 配合 Mac 本地语音助手跟听课程。没听懂老师举的例子时，点「讲讲这段」，让模型解释例子背后的原理。可追问、按需生成讲解图。独立版使用自己的 API Key，无需 DSH，不包含下文的自动扫页功能。
 
 <p align="center">
   <img src="demo-panel.jpg" alt="B 站播放器右下角的讲解面板" width="880">
