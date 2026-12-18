@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>org.listen-tutor.voice</string>
+<key>CFBundleExecutable</key><string>ListenTutorVoice</string>
+<key>CFBundleName</key><string>Listen Tutor Voice</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.2.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+<key>LSMinimumSystemVersion</key><string>27.0</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>将 Safari 课程声音在本机转写为带时间的文字。</string>
+<key>NSAudioCaptureUsageDescription</key><string>在你开始跟听后采集 Safari 应用的声音，不使用麦克风。</string>
+<key>NSScreenCaptureUsageDescription</key><string>用系统音频采集接口获取 Safari 声音，不保存屏幕或音频。</string>
+</dict></plist>
